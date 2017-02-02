@@ -24,8 +24,6 @@ Questions about BRASS Phase 1 Communications API v1.1:
 
 * What do we know about the file system that implements `/test` in terms of concurrency control? Since the JSON format for log messages has each message cross line boundaries, concurrent writes could possibly be interleaved and render the log useless for debugging depending on the particulars of that file system.
 
-* More generally, what is the purpose of the messages `TH_ACK` and `TH_ERROR`? Is MIT/LL anticipating that we'll do something with either? 
-
-`TH_ACK` only contains a time stamp to indicate that everything seems fine, so that's kind of a no-op for us. If everything isn't fine, the spec says we'll be sent a `TH_ERROR` but that also that the TH can end the test arbitrarily soon after _sending_ the message, so even if we could try to recover (which we probably can't), we have no guarantee that we'll actually get the message before we get shut down.
+* More generally, what is the purpose of the messages `TH_ACK` and `TH_ERROR`? Is MIT/LL anticipating that we'll do something in particular with either?  `TH_ACK` only contains a time stamp to indicate that everything seems fine, so that's kind of a no-op for us. If everything isn't fine, the spec says we'll be sent a `TH_ERROR` but that also that the TH can end the test arbitrarily soon after _sending_ the message, so even if we could try to recover (which we probably can't), we have no guarantee that we'll actually get the message before we get shut down.
 
 * We generally don't check to see if the various JSON objects are well formatted, except for the parts we care about. So in `query_path`, `observe` and `start`, we don't check that we actually get something like `{"TIME" : TIME_ENCODING, "ARGUMENTS" : {}}` as the test action at all, because we don't need the time. In parsing the config file, we don't check for the absence of extra arguments. Is this the right approach?
