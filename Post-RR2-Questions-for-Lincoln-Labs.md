@@ -14,6 +14,10 @@ Questions about BRASS Phase 1 Communications API v1.1:
 
 * We are currently adding `DAS_ERROR` entries to the `DAS_LOG_FILE` in some cases, but we are never adding `DAS_INFO` entries. We do plan to create our own logs for diagnostic purposes in a subdirectory of the "/test/" directory. Is there any reason that we need to be adding `DAS_INFO` entries?
 
+* The phrase `DAS_ERROR` is defined twice: once on (Slide 21) and once on (Slide 40)
+
 * We care currently mostly only logging `DAS_ERROR` entries when we return `TH_ERROR` to the TH as the result of a malformed request, because those `TH_ERROR` messages do not contain a field for human-readable diagnostic information. Are there any situations in which we _must_ log a `DAS_ERROR` entry?
 
 * What do we know about the file system that supports `/test` in terms of concurrency control? Since the JSON format for log messages has each message go across a line, concurrent writes could possibly be interleaved and render the log useless for debugging.
+
+* What is the purpose of `TH_ACK` and `TH_ERROR`? Is MIT/LL anticipating that we'll do something either either? `TH_ACK` only contains a time stamp to indicate that everything seems fine, so that's kind of a no-op for us. If everything isn't fine, the spec says we'll be sent a `TH_ERROR` but that also that the TH can end the test arbitrarily soon after _sending_ the message, so even if we could try to recover (which we probably can't), we have no guarantee that we'll actually get the message before we get shut down.
