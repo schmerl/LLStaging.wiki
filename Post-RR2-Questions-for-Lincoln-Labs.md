@@ -12,9 +12,13 @@ Questions about BRASS Phase 1 Communications API v1.1:
 
 * Related to the above, should the DAS terminate/shutdown any time we return a `TH_ERROR` response?
 
+* The phrase `DAS_ERROR` is defined twice: once on (Slide 21) and once on (Slide 40)
+
 * We are currently adding `DAS_ERROR` entries to the `DAS_LOG_FILE` in some cases, but we are never adding `DAS_INFO` entries. We do plan to create our own logs for diagnostic purposes in a subdirectory of the "/test/" directory. Is there any reason that we need to be adding `DAS_INFO` entries?
 
-* The phrase `DAS_ERROR` is defined twice: once on (Slide 21) and once on (Slide 40)
+* Relatedly, we're currently only writing `RUNTIME_ERROR` log messages; the start up errors are `DAS_ERROR`s in the first sense that term is defined, because it's from things in the config file being broken or the log being inaccessible. Is that appropriate?
+
+* If it's the case that the TH is unreachable *and* the log file isn't accessible, our system crashes. Is that acceptable?
 
 * We care currently mostly only logging `DAS_ERROR` entries when we return `TH_ERROR` to the TH as the result of a malformed request, because those `TH_ERROR` messages do not contain a field for human-readable diagnostic information. Are there any situations in which we _must_ log a `DAS_ERROR` entry?
 
