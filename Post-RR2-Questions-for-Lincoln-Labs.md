@@ -4,5 +4,6 @@ Questions about BRASS Phase 1 Communications API v1.1:
 * Slide 31 indicates that the purpose of TH_ERROR is "Notification _by the TH_ that a Test Control or Test Action
 message was not well-formed or was received out of sequence." The rest of the document indicates that TH_ERROR are sent by both the TA and the TH.
 * Slide 39 specifies that the DAS should terminate if there is a problem accessing the log file. This is the only place it specifies that the DAS should terminate. Why don't we have to terminate in response to other error types? "If the log file cannot be created, accessed, or written to, the DAS must send a Test Control Message of DAS_ERROR with an ERROR field value of DAS_LOG_FILE_ERROR and then terminate."
-* Related to the above, should the DAS terminate/shutdown any time we return TH_ERROR response?
+* Related to the above, should the DAS terminate/shutdown any time we return a TH_ERROR response?
 * We are currently adding DAS_ERROR entries to the DAS_LOG_FILE in some cases, but we are never adding DAS_INFO entries. We do plan to create our own logs for diagnostic purposes in a subdirectory of the "/test/" directory. Is there any reason that we need to be adding DAS_INFO entries?
+* The standard is unclear about how exactly we should add entries to the DAS_LOG_FILE? Should each entry be separated by a new line? Are all entries supposed to be part of a big JSON array?
