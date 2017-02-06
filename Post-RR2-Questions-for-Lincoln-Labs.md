@@ -27,3 +27,11 @@ Questions about BRASS Phase 1 Communications API v1.1:
 * More generally, what is the purpose of the messages `TH_ACK` and `TH_ERROR`? Is MIT/LL anticipating that we'll do something in particular with either?  `TH_ACK` only contains a time stamp to indicate that everything seems fine, so that's kind of a no-op for us. If everything isn't fine, the spec says we'll be sent a `TH_ERROR` but that also that the TH can end the test arbitrarily soon after _sending_ the message, so even if we could try to recover (which we probably can't), we have no guarantee that we'll actually get the message before we get shut down.
 
 * We generally don't check to see if the various JSON objects are well formatted, except for the parts we care about. So in `query_path`, `observe` and `start`, we don't check that we actually get something like `{"TIME" : TIME_ENCODING, "ARGUMENTS" : {}}` as the test action at all, because we don't need the time. In parsing the config file, we don't check for the absence of extra arguments. Is this the right approach?
+
+***
+
+* In the base case system (with no adaptation enabled) should we send a MISSION_ABORT status message if we determine that  the mission is not feasible? 
+
+* Are the "errors in the API" going to be corrected in a future version of the slides? Are there any errors discovered by other performers that we should know about.
+
+* We're having trouble understanding your response to our first question. Perhaps it would be best for your to discuss this in person and talk about the state machine you have in your head that includes all of the status messages in their relevant contexts.
