@@ -32,7 +32,7 @@ Questions about BRASS Phase 1 Communications API v1.1:
 
 * In the base case system (with no adaptation enabled) should we send a MISSION_ABORT status message if we determine that  the mission is not feasible? 
 
-** No.
+   * No.
 
 * Are the "errors in the API" going to be corrected in a future version of the slides? Are there any errors discovered by other performers that we should know about.
 
