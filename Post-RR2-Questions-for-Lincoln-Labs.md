@@ -32,8 +32,9 @@ Questions about BRASS Phase 1 Communications API v1.1:
 
 * In the base case system (with no adaptation enabled) should we send a MISSION_ABORT status message if we determine that  the mission is not feasible? 
 
-   * No.
+   * No. Send performer defined ACTION_MESSAGE when done, it should include the same information as a response to the observe action. 
 
 * Are the "errors in the API" going to be corrected in a future version of the slides? Are there any errors discovered by other performers that we should know about.
 
-* We're having trouble understanding your response to our first question. Perhaps it would be best for your to discuss this in person and talk about the state machine you have in your head that includes all of the status messages in their relevant contexts.
+   * Yes.
+   
